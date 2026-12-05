@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess recap: your last 25 games</title>
+  <meta name="description" content="Enter a chess.com username and get a story recap of your last 25 games, analysed by Stockfish in your browser.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="v-landing" class="view top">
+    <h1>Your last 25 chess games, replayed by an engine</h1>
+    <p class="lede">Enter a chess.com username. The analysis runs in your browser with Stockfish. The only thing sent out is the request to chess.com for your public games.</p>
+    <form id="form" class="form" autocomplete="off">
+      <label class="field grow"><span>chess.com username</span>
+        <input id="user" type="text" required spellcheck="false" autocapitalize="none" placeholder="e.g. hikaru"></label>
+      <label class="field"><span>Games</span>
+        <select id="type">
+          <option value="all">All time controls</option><option value="rapid">Rapid</option>
+          <option value="blitz">Blitz</option><option value="bullet">Bullet</option><option value="daily">Daily</option>
+        </select></label>
+      <label class="field"><span>Engine depth</span>
+        <select id="depth"><option value="quick">Quick</option><option value="standard" selected>Standard</option><option value="thorough">Thorough (slowest)</option></select></label>
+      <button type="submit" class="go">Make my recap</button>
+    </form>
+    <p id="err" class="err" role="alert" hidden></p>
+  </section>
+
+  <section id="v-wait" class="view top" hidden>
+    <h2 class="wait-title">The engine is reading your games</h2>
+    <progress id="progress" max="100" value="0"></progress>
+    <p id="status" role="status"></p>
+    <div id="ready" class="ready" hidden>
+      <p id="ready-text">Your recap is ready.</p>
+      <button id="open-story" class="go">Open my recap</button>
+    </div>
+    <div class="puzzle">
+      <p class="meta">While you wait, find the checkmate in one.</p>
+      <p id="pz-turn" class="pz-turn"></p>
+      <div id="pz-board" class="board"></div>
+      <p id="pz-msg" class="meta" role="status"></p>
+      <button id="pz-next" class="ghost" type="button">Next puzzle</button>
+    </div>
+  </section>
+
+  <section id="v-story" class="view top" hidden>
+    <div id="stage" class="stage3d" aria-live="polite"></div>
+    <div class="nav">
+      <button id="prev" class="ghost" type="button" aria-label="Previous slide">Back</button>
+      <div id="dots" class="dots"></div>
+      <button id="next" class="ghost" type="button" aria-label="Next slide">Next</button>
+    </div>
+    <div class="actions">
+      <button id="copy" class="ghost" type="button">Copy recap as text</button>
+      <button id="again" class="ghost" type="button">Analyse another player</button>
+    </div>
+    <p class="fine">Accuracy uses the Lichess win-probability curve, so it will not match chess.com's number exactly. A brilliant move here is a real material sacrifice that the engine still rates as sound. It is a close cousin of chess.com's rule, not a copy.</p>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script>window.Chess || document.write('<script src="https://cdn.jsdelivr.net/npm/chess.js@0.10.3/chess.js"><\/script>')</script>
+  <script src="board.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
