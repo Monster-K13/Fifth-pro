@@ -1,0 +1,150 @@
+:root {
+  --paper: #f3f5f7;
+  --panel: #ffffff;
+  --ink: #17212b;
+  --muted: #5a6876;
+  --line: rgba(23,33,43,.14);
+  --sq-light: #e6ecf1;
+  --sq-dark: #6f8faf;
+  --hl: rgba(18,153,143,.55);
+  --signal: #2457c5;
+  --signal-ink: #fff;
+  --teal: #12998f;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12181e;
+    --panel: #1b242c;
+    --ink: #e8edf1;
+    --muted: #9aa8b5;
+    --line: rgba(232,237,241,.16);
+    --signal: #6b9bff;
+    --signal-ink: #0b1220;
+    --teal: #3cc7bc;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+h1, h2, .headline {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+.top, main { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+.top { padding-top: 40px; padding-bottom: 8px; }
+h1 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); line-height: 1.15; margin: 0 0 10px; max-width: 18em; }
+.lede { margin: 0 0 24px; color: var(--muted); max-width: 40em; }
+
+.form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--muted); }
+.field.grow { flex: 1 1 220px; }
+.field input, .field select {
+  font: inherit; font-size: 1rem; color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  height: 44px; padding: 0 12px;
+}
+.field input:focus-visible, .field select:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--signal); outline-offset: 2px;
+}
+.go {
+  height: 44px; padding: 0 22px; border: 0; border-radius: 8px;
+  background: var(--signal); color: var(--signal-ink);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.go:disabled { opacity: .6; cursor: progress; }
+
+.statusbar { margin-top: 20px; }
+progress { width: 100%; height: 8px; accent-color: var(--signal); }
+#status { margin: 6px 0 0; font-size: .92rem; color: var(--muted); }
+#status.error { color: #c2332b; }
+
+main { padding-top: 28px; padding-bottom: 60px; }
+.summary { margin: 0 0 18px; color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 18px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.card h2 { margin: 0; font-size: 1.15rem; }
+.headline { margin: 0; font-size: 1.5rem; line-height: 1.25; }
+.meta { margin: 0; color: var(--muted); font-size: .93rem; }
+.meta a { color: var(--signal); }
+.card .board { width: 100%; max-width: 300px; margin-top: 6px; align-self: center; }
+.card .empty { color: var(--muted); margin: 0; }
+.mini { height: 6px; }
+
+.card.brilliant { border-left: 5px solid var(--teal); }
+.moves { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.moves button {
+  font: inherit; font-size: .95rem; cursor: pointer;
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px;
+}
+.moves button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+.bang { font-weight: 700; color: var(--teal); }
+.moves button[aria-pressed="true"] .bang { color: #fff; }
+
+.board svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+.sq-l { fill: var(--sq-light); }
+.sq-d { fill: var(--sq-dark); }
+.hl { fill: var(--hl); }
+.pc { font-size: 34px; text-anchor: middle; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "Apple Symbols", "DejaVu Sans", serif; }
+.pc.w { fill: #fff; stroke: #17212b; stroke-width: 1.4px; paint-order: stroke; }
+.pc.b { fill: #17212b; }
+
+.actions { margin-top: 20px; }
+.ghost {
+  font: inherit; cursor: pointer; background: transparent; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px;
+}
+.fine { color: var(--muted); font-size: .85rem; max-width: 52em; margin-top: 18px; }
+
+/* ---- views ---- */
+.view[hidden] { display: none; }
+.err { color: #c2332b; margin: 14px 0 0; }
+.wait-title { font-size: 1.6rem; margin: 0 0 12px; }
+.ready { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 16px 0 4px; padding: 14px 16px; border: 1px solid var(--teal); border-radius: 12px; background: var(--panel); }
+.ready p { margin: 0; font-weight: 600; }
+.puzzle { margin-top: 28px; max-width: 360px; display: flex; flex-direction: column; gap: 8px; }
+.pz-turn { margin: 0; font-weight: 600; }
+.puzzle .board svg rect[data-sq] { cursor: pointer; }
+.pc { pointer-events: none; }
+
+/* ---- 3D story ---- */
+.stage3d {
+  position: relative; height: 600px; perspective: 1400px; margin-top: 8px;
+  --rx: 0deg; --ry: 0deg;
+}
+.slide {
+  position: absolute; inset: 0; margin: auto; width: min(100%, 420px); height: fit-content; max-height: 100%;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+  display: flex; flex-direction: column; gap: 10px;
+  box-shadow: 0 24px 50px rgba(0,0,0,.18);
+  transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .4s;
+  transform-style: preserve-3d; backface-visibility: hidden;
+}
+.slide h2 { margin: 0; font-size: 1.05rem; color: var(--muted); font-weight: 600; }
+.slide .headline { font-size: 1.7rem; }
+.slide .board { max-width: 100%; transform: translateZ(40px); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.dots { display: flex; gap: 8px; }
+.dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: var(--line); cursor: pointer; }
+.dots button[aria-current="true"] { background: var(--signal); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+@media (max-width: 520px) { .stage3d { height: 640px; } }
+            
